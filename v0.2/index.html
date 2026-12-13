@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>オサムブリッジ</title>
+<meta name="claude:search" content="コントラクトブリッジを簡単にした二人用トランプゲーム。コンピュータを相手に、手札を1枚ずつ選んで集め、競りをして、宣言したトリック数を取れるか勝負する。緑のテーブルのスマホ向け画面。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <strong>オサムブリッジ</strong>
+    <span>
+      <button id="help" class="small">ルール</button>
+      <button id="restart" class="small">最初から</button>
+    </span>
+  </header>
+  <section id="cpu-hand" aria-label="父の手札"></section>
+  <div id="cpu-tricks" class="tricks" aria-label="父が取ったトリック"></div>
+  <section id="table"></section>
+  <p id="message" aria-live="polite"></p>
+  <div id="my-tricks" class="tricks" aria-label="あなたが取ったトリック"></div>
+  <section id="hand"></section>
+</main>
+
+<dialog id="rules">
+  <h2>ルール</h2>
+  <h3>配り</h3>
+  <p>交互に山札を1枚めくります。<br>「取る」…そのカードを手札にして、次の1枚は見ずに捨てます。<br>「捨てる」…そのカードを捨てて、次の1枚を必ず手札にします。<br>手札が13枚ずつになるまで続けます。</p>
+  <h3>ビッド（競り）</h3>
+  <p>切り札と、取るトリック数（7以上）を宣言します。相手より多い数か、同じ数で強い切り札なら上回れます。<br>弱い ♣ &lt; ♦ &lt; ♥ &lt; ♠ &lt; NT（切り札なし） 強い<br>パスすると競りは終わりです。</p>
+  <h3>プレイ</h3>
+  <p>ビッドに勝った人から1枚出し、次からはトリックを取った人から出します。出されたマークがあれば必ずそのマークを出します。なければ、切り札で取るか、何かを捨てます。強さは A &gt; K &gt; … &gt; 2。</p>
+  <h3>勝敗</h3>
+  <p>ビッドした人が宣言の数以上のトリックを取れば勝ち、届かなければ負けです。</p>
+  <form method="dialog"><button>閉じる</button></form>
+</dialog>
+
+<script src="game.js"></script>
+<script src="ai.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
