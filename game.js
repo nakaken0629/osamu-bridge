@@ -29,6 +29,7 @@
       leader: null,
       trick: [], // [{player, card}]
       tricks: [0, 0],
+      taken: [[], []], // 取ったトリックの札
       played: [],
       voids: [[false, false, false, false], [false, false, false, false]],
       winner: null,
@@ -121,6 +122,7 @@
     const [a, b] = g.trick;
     const w = beats(b.card, a.card, g.bid.strain) ? b.player : a.player;
     g.tricks[w]++;
+    g.taken[w].push([a.card, b.card]);
     g.trick = [];
     g.leader = g.turn = w;
     const d = g.bid.player;

@@ -58,6 +58,7 @@ while (games < 40) {
     if (g.trick.length === 2) G.collectTrick(g);
   }
   assert(g.winner === 0 || g.winner === 1);
+  for (const p of [0, 1]) assert.strictEqual(g.taken[p].length, g.tricks[p]);
   games++;
   if (g.winner === g.bid.player) made++;
 }
