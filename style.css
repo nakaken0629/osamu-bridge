@@ -36,15 +36,23 @@ button:disabled { opacity: .35; cursor: default; }
 button.small { padding: 6px 10px; font-size: 13px; background: rgba(255,255,255,.18); color: #fff; }
 button.sub { background: rgba(255,255,255,.2); color: #fff; }
 
+#dad { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; }
+#dad svg { width: 40px; height: 40px; flex: none; }
+#bubble { position: relative; max-width: calc(100% - 52px); background: #fff; color: #14332a; border-radius: 12px; padding: 6px 12px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+#bubble::before { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; border-right-width: 9px; }
+#bubble span { display: block; overflow: hidden; text-overflow: ellipsis; }
+
 #cpu-hand { display: flex; justify-content: center; height: 52px; flex: none; }
 #cpu-hand .card { width: 36px; height: 52px; border-width: 2px; border-radius: 5px; }
 
+.tricks[hidden] { display: none; }
 .tricks { display: flex; justify-content: center; gap: 2px; height: 44px; flex: none; }
 .tricks > div { display: flex; flex-direction: column; width: 25px; }
 .tricks span { height: 22px; border: 1px solid #999; border-radius: 3px; background: #fff; color: #111; font-size: 12px; font-weight: bold; line-height: 20px; text-align: center; letter-spacing: -1px; }
 .tricks span.red { color: #c81e2b; }
 
 #table {
+  container-type: size; /* 中のカードを、この欄の高さに合わせて縮める */
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -56,7 +64,7 @@ button.sub { background: rgba(255,255,255,.2); color: #fff; }
   text-align: center;
 }
 
-#message { min-height: 3em; text-align: center; font-size: 15px; line-height: 1.5; padding: 4px 0; }
+#message { height: calc(3em + 8px); flex: none; text-align: center; font-size: 15px; line-height: 1.5; padding: 4px 0; }
 
 #hand { display: flex; justify-content: center; align-items: flex-end; height: 96px; flex: none; }
 #hand .card { position: relative; width: 52px; max-width: none; height: 80px; align-items: flex-start; justify-content: flex-start; padding: 4px 0 0 4px; font-size: 19px; box-shadow: -1px 0 4px rgba(0,0,0,.45); }
@@ -95,11 +103,12 @@ button.sub { background: rgba(255,255,255,.2); color: #fff; }
 .piles { display: flex; gap: 40px; font-size: 13px; }
 .piles > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .piles .card, .piles .slot { width: 56px; height: 80px; }
-.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 196px; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; height: 204px; flex: none; }
 .flying { position: fixed; z-index: 10; margin: 0; max-width: none; pointer-events: none; transform-origin: 0 0; }
 .contract { font-size: 13px; line-height: 1.6; opacity: .85; }
 
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.choices button { width: 120px; }
 .trick { display: flex; gap: 32px; }
 .trick div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }
 
@@ -124,14 +133,26 @@ dialog {
   font-size: 14px;
   line-height: 1.6;
 }
+dialog h2 { outline: none; }
 dialog h3 { margin-top: 12px; font-size: 14px; }
 dialog form { text-align: center; margin-top: 14px; }
 dialog form button { background: #0f5132; color: #fff; }
 
-@media (max-height: 640px) {
-  .card.big, .slot { width: 72px; height: 100px; }
-  .card.big { font-size: 26px; }
-  .card.big i { font-size: 32px; }
-  .piles .card, .piles .slot { width: 40px; height: 56px; }
-  .stage { min-height: 152px; }
+/* 場のカードは、空いている高さに合わせる（cqh = #table の高さの1%） */
+.piles .card, .piles .slot { height: min(80px, 24cqh); width: calc(min(80px, 24cqh) * .7); }
+.stage { height: calc(min(140px, 42cqh) + 58px); }
+.stage .card.big, .trick .card.big, .trick .slot { --h: min(140px, 42cqh); height: var(--h); width: calc(var(--h) * .72); font-size: calc(var(--h) * .26); }
+.trick .card.big, .trick .slot { --h: min(140px, 100cqh - 76px); }
+.stage .card.big i, .trick .card.big i { font-size: calc(var(--h) * .33); }
+
+/* iPhone SE などの低い画面 */
+@media (max-height: 600px) {
+  header { padding: 4px 0; }
+  #dad { height: 36px; }
+  #dad svg { width: 34px; height: 34px; }
+  #cpu-hand, #cpu-hand .card { height: 40px; }
+  #cpu-hand .card { width: 28px; }
+  #message { font-size: 13px; }
+  #hand { height: 90px; }
+  #table { gap: 8px; }
 }

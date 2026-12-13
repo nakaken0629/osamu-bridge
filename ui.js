@@ -46,6 +46,8 @@
   }
   const table = (...children) => $('table').replaceChildren(...children);
   const message = (t) => { $('message').textContent = t; };
+  // 父の吹き出し（一行）
+  const say = (...lines) => { $('bubble').replaceChildren(el('span', '', lines[Math.floor(Math.random() * lines.length)])); };
 
   function later(ms, fn) {
     const t = token;
@@ -68,6 +70,8 @@
   }
 
   function renderTricks() {
+    const show = g.phase === 'play' || g.phase === 'over';
+    $('cpu-tricks').hidden = $('my-tricks').hidden = !show;
     for (const [id, p] of [['cpu-tricks', CPU], ['my-tricks', ME]]) {
       $(id).replaceChildren(...g.taken[p].map((cards) => group('', ...cards.map((c) =>
         el('span', isRed(Game.suitOf(c)) ? 'red' : '', cardName(c))))));
@@ -103,6 +107,10 @@
     const at = (r) => ({ transform: `translate(${r.left - base.left}px, ${r.top - base.top}px) scale(${r.width / base.width}, ${r.height / base.height})` });
     node.classList.add('flying');
     Object.assign(node.style, { left: `${base.left}px`, top: `${base.top}px`, width: `${base.width}px`, height: `${base.height}px` });
+    if (node.classList.contains('big') && !node.classList.contains('back')) {
+      node.style.fontSize = `${base.height * 0.26}px`;
+      node.querySelector('i').style.fontSize = `${base.height * 0.33}px`;
+    }
     document.body.append(node);
     await node.animate([at(from), at(to)], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
     node.remove();
@@ -141,7 +149,7 @@
     const shown = cardEl(c, 'big');
     const take = button('取る', () => decide(true));
     const drop = button('捨てる', () => decide(false), 'sub');
-    renderDraft(deck - 1, discard, shown, group('buttons', take, drop));
+    renderDraft(deck - 1, discard, shown, group('buttons choices', take, drop));
     message('取ると次の1枚は見ずに捨てます。捨てると次の1枚が手札になります');
 
     async function decide(keep) {
@@ -207,6 +215,7 @@
 
     if (r.kept) {
       message('父はめくったカードを取りました');
+      say('お、これはいいな', 'もらっておくか');
       await fly(back(), from, cpuSlot());
       if (t !== token) return;
       slot.style.visibility = '';
@@ -216,6 +225,7 @@
       renderDraft(deck - 2, discard + 1);
     } else {
       message('父はめくったカードを捨て、次の1枚を取ります');
+      say('これはいらんな', '次に期待だ');
       await fly(back(), from, rectOf('discard'));
       if (t !== token) return;
       renderDraft(deck - 2, discard + 1);
@@ -230,6 +240,7 @@
   // ---- ビッド ----
   function startBid() {
     newCard = null;
+    say('さて、どうするかな');
     bidStep();
   }
 
@@ -249,8 +260,10 @@
         const b = AI.chooseBid(g, CPU);
         if (b) {
           Game.placeBid(g, b.level, b.strain);
+          say(`${bidName(g.bid)} でいくぞ`);
           bidStep();
         } else {
+          say('パスだ');
           afterPass(Game.pass(g));
         }
       });
@@ -284,6 +297,7 @@
     }
     const declare = button(bidStrain == null ? 'マークを選ぶ' : `${bidLevel}${strainName(bidStrain)} を宣言`, () => {
       Game.placeBid(g, bidLevel, bidStrain);
+      say(`ほう、${bidName(g.bid)} か`);
       bidStep();
     });
     declare.disabled = bidStrain == null;
@@ -305,6 +319,7 @@
   // ---- プレイ ----
   function startPlay() {
     selected = null;
+    say(g.bid.player === CPU ? '父さんに任せろ' : 'お手並み拝見だ');
     playStep();
   }
 
@@ -336,6 +351,8 @@
       const [a, b] = g.trick;
       const w = Game.beats(b.card, a.card, g.bid.strain) ? b.player : a.player;
       message(`${NAMES[w]}のトリック`);
+      if (w === CPU) say('いただき', 'よしよし');
+      else say('やるな', 'そう来たか');
       return later(705, collect);
     }
     if (g.turn === CPU) {
@@ -385,6 +402,8 @@
   }
 
   function showResult() {
+    if (g.winner === CPU) say('まだまだだな');
+    else say('まいった、強くなったな');
     renderCpuHand();
     renderTricks();
     renderHand();
@@ -405,11 +424,22 @@
     selected = newCard = hiddenCard = bidStrain = null;
     document.querySelectorAll('.flying').forEach((n) => n.remove());
     bidLevel = 7;
+    say('よし、やるか');
     draftStep();
   }
 
   $('restart').onclick = start;
-  $('help').onclick = () => $('rules').showModal();
+  $('help').onclick = () => {
+    $('rules').showModal();
+    // 前の位置が残らないように先頭へ戻す。表示後に位置が戻るブラウザがあるので次の描画でも行う
+    $('rules').scrollTop = 0;
+    requestAnimationFrame(() => { $('rules').scrollTop = 0; });
+  };
+  // 開いている間はボタンが押せない扱いになるので、ボタンの位置を押したら閉じる
+  $('rules').addEventListener('click', (e) => {
+    const r = $('help').getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) $('rules').close();
+  });
 
   window.addEventListener('resize', () => { fanOut($('hand')); fanOut($('cpu-hand')); });
 
