@@ -1,0 +1,158 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f5132;
+  color: #fff;
+  font-family: -apple-system, "Hiragino Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 8px calc(env(safe-area-inset-bottom) + 8px);
+}
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+
+button {
+  font: inherit;
+  font-weight: bold;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 18px;
+  background: #fff;
+  color: #14332a;
+  cursor: pointer;
+}
+button:disabled { opacity: .35; cursor: default; }
+button.small { padding: 6px 10px; font-size: 13px; background: rgba(255,255,255,.18); color: #fff; }
+button.sub { background: rgba(255,255,255,.2); color: #fff; }
+
+#dad { display: flex; align-items: center; gap: 12px; height: 44px; flex: none; }
+#dad svg { width: 40px; height: 40px; flex: none; }
+#bubble { position: relative; max-width: calc(100% - 52px); background: #fff; color: #14332a; border-radius: 12px; padding: 6px 12px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+#bubble::before { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; border-right-width: 9px; }
+#bubble span { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+#cpu-hand { display: flex; justify-content: center; height: 52px; flex: none; }
+#cpu-hand .card { width: 36px; height: 52px; border-width: 2px; border-radius: 5px; }
+
+.tricks[hidden] { display: none; }
+.tricks { display: flex; justify-content: center; gap: 2px; height: 44px; flex: none; }
+.tricks > div { display: flex; flex-direction: column; width: 25px; }
+.tricks span { height: 22px; border: 1px solid #999; border-radius: 3px; background: #fff; color: #111; font-size: 12px; font-weight: bold; line-height: 20px; text-align: center; letter-spacing: -1px; }
+.tricks span.red { color: #c81e2b; }
+
+#table {
+  container-type: size; /* 中のカードを、この欄の高さに合わせて縮める */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: 12px;
+  text-align: center;
+}
+
+#message { height: calc(3em + 8px); flex: none; text-align: center; font-size: 15px; line-height: 1.5; padding: 4px 0; }
+
+#hand { display: flex; justify-content: center; align-items: flex-end; height: 96px; flex: none; }
+#hand .card { position: relative; width: 52px; max-width: none; height: 80px; align-items: flex-start; justify-content: flex-start; padding: 4px 0 0 4px; font-size: 19px; box-shadow: -1px 0 4px rgba(0,0,0,.45); }
+#hand .card span, #hand .card i { width: 1.2em; text-align: center; letter-spacing: -1px; }
+#hand .card i { font-size: 20px; }
+
+.card {
+  width: 62px;
+  height: 78px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 1.1;
+  padding: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  flex: none;
+}
+.card i { font-style: normal; font-size: 26px; }
+.card.red { color: #c81e2b; }
+.card:disabled { opacity: 1; }
+.card.dim { filter: brightness(.55); }
+.card.selected { transform: translateY(-14px); outline: 3px solid #ffd54a; }
+.card.new { outline: 3px solid #6cd4ff; }
+.card.big { width: 100px; max-width: none; height: 140px; font-size: 36px; }
+.card.big i { font-size: 46px; }
+.card.back, .slot { border: 2px dashed rgba(255,255,255,.4); background: none; box-shadow: none; }
+.card.back { border: 4px solid #fff; background: repeating-linear-gradient(45deg, #2a4d9b 0 6px, #3b63bd 6px 12px); }
+.slot { width: 100px; height: 140px; border-radius: 8px; }
+
+.piles { display: flex; gap: 40px; font-size: 13px; }
+.piles > div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.piles .card, .piles .slot { width: 56px; height: 80px; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 12px; height: 204px; flex: none; }
+.flying { position: fixed; z-index: 10; margin: 0; max-width: none; pointer-events: none; transform-origin: 0 0; }
+.contract { font-size: 13px; line-height: 1.6; opacity: .85; }
+
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.choices button { width: 120px; }
+.trick { display: flex; gap: 32px; }
+.trick div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; }
+
+.stepper { display: flex; align-items: center; gap: 16px; }
+.stepper b { font-size: 36px; min-width: 2em; }
+.stepper button { width: 52px; font-size: 22px; padding: 8px 0; }
+.strains { display: flex; gap: 6px; }
+.strains button { width: 58px; padding: 10px 0; font-size: 22px; }
+.strains button.red { color: #c81e2b; }
+.strains button.selected { outline: 4px solid #ffd54a; }
+.history { font-size: 14px; line-height: 1.6; opacity: .85; }
+
+.result { font-size: 32px; font-weight: bold; }
+
+dialog {
+  margin: auto;
+  width: min(92vw, 420px);
+  max-height: 85vh;
+  border: 0;
+  border-radius: 14px;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+dialog h2 { outline: none; }
+dialog h3 { margin-top: 12px; font-size: 14px; }
+dialog form { text-align: center; margin-top: 14px; }
+dialog form button { background: #0f5132; color: #fff; }
+
+/* 場のカードは、空いている高さに合わせる（cqh = #table の高さの1%） */
+.piles .card, .piles .slot { height: min(80px, 24cqh); width: calc(min(80px, 24cqh) * .7); }
+.stage { height: calc(min(140px, 42cqh) + 58px); }
+.stage .card.big, .trick .card.big, .trick .slot { --h: min(140px, 42cqh); height: var(--h); width: calc(var(--h) * .72); font-size: calc(var(--h) * .26); }
+.trick .card.big, .trick .slot { --h: min(140px, 100cqh - 76px); }
+.stage .card.big i, .trick .card.big i { font-size: calc(var(--h) * .33); }
+
+/* iPhone SE などの低い画面 */
+@media (max-height: 600px) {
+  header { padding: 4px 0; }
+  #dad { height: 36px; }
+  #dad svg { width: 34px; height: 34px; }
+  #cpu-hand, #cpu-hand .card { height: 40px; }
+  #cpu-hand .card { width: 28px; }
+  #message { font-size: 13px; }
+  #hand { height: 90px; }
+  #table { gap: 8px; }
+}
