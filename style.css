@@ -42,7 +42,7 @@ button.sub { background: rgba(255,255,255,.2); color: #fff; }
 #bubble::before { content: ""; position: absolute; left: -8px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right-color: #fff; border-left: 0; border-right-width: 9px; }
 #bubble span { display: block; overflow: hidden; text-overflow: ellipsis; }
 
-#cpu-hand { display: flex; justify-content: center; height: 52px; flex: none; }
+#cpu-hand { display: flex; justify-content: center; height: 52px; margin-bottom: 8px; flex: none; }
 #cpu-hand .card { width: 36px; height: 52px; border-width: 2px; border-radius: 5px; }
 
 .tricks[hidden] { display: none; }
@@ -66,7 +66,7 @@ button.sub { background: rgba(255,255,255,.2); color: #fff; }
 
 #message { height: calc(3em + 8px); flex: none; text-align: center; font-size: 15px; line-height: 1.5; padding: 4px 0; }
 
-#hand { display: flex; justify-content: center; align-items: flex-end; height: 96px; flex: none; }
+#hand { display: flex; justify-content: center; align-items: flex-end; height: 88px; flex: none; }
 #hand .card { position: relative; width: 52px; max-width: none; height: 80px; align-items: flex-start; justify-content: flex-start; padding: 4px 0 0 4px; font-size: 19px; box-shadow: -1px 0 4px rgba(0,0,0,.45); }
 #hand .card span, #hand .card i { width: 1.2em; text-align: center; letter-spacing: -1px; }
 #hand .card i { font-size: 20px; }
@@ -153,6 +153,7 @@ dialog form button { background: #0f5132; color: #fff; }
   #cpu-hand, #cpu-hand .card { height: 40px; }
   #cpu-hand .card { width: 28px; }
   #message { font-size: 13px; }
-  #hand { height: 90px; }
+  #cpu-hand { margin-bottom: 5px; }
+  #hand { height: 85px; }
   #table { gap: 8px; }
 }
